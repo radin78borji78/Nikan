@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buffet System</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(180deg,#0a0a0f,#111);
+    color: white;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 15px;
+    font-size: 22px;
+    color: #d4af37;
+    text-shadow: 0 0 10px #d4af37;
+}
+
+/* PRODUCTS */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px;
+}
+
+.product {
+    width: 160px;
+    background: rgba(255,255,255,0.05);
+    margin: 10px;
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid rgba(212,175,55,0.3);
+    text-align: center;
+    box-shadow: 0 0 10px rgba(212,175,55,0.1);
+}
+
+.product img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.price {
+    color: #d4af37;
+    margin: 5px 0;
+}
+
+/* BUTTON */
+button {
+    background: #d4af37;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* CART */
+.cart {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 220px;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    border-left: 2px solid #d4af37;
+    padding: 10px;
+}
+
+.cart h3 {
+    color: #d4af37;
+}
+
+.total {
+    color: #ffd700;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* ADMIN */
+#adminPanel {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #111;
+    padding: 10px;
+    border-top: 2px solid #d4af37;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>🔥 NIKAN BUFFET SYSTEM 🔥</header>
+
+<div class="container" id="products"></div>
+
+<div class="cart">
+    <h3>🛒 Cart</h3>
+    <div id="cartItems"></div>
+    <div class="total" id="total">Total: 0</div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+    <input id="name" placeholder="Name">
+    <input id="price" placeholder="Price">
+    <button onclick="addProduct()">Add</button>
+</div>
+
+<script>
+let products = [
+    {name:"Protein Shake", price:5, img:"https://via.placeholder.com/150"},
+    {name:"Coffee", price:2, img:"https://via.placeholder.com/150"},
+    {name:"Water", price:1, img:"https://via.placeholder.com/150"}
+];
+
+let cart = [];
+
+function render(){
+    let box = document.getElementById("products");
+    box.innerHTML = "";
+
+    products.forEach((p,i)=>{
+        box.innerHTML += `
+        <div class="product">
+            <img src="${p.img}">
+            <h4>${p.name}</h4>
+            <div class="price">${p.price} AZN</div>
+            <button onclick="addToCart(${i})">Add</button>
+        </div>
+        `;
+    });
+}
+
+function addToCart(i){
+    cart.push(products[i]);
+    updateCart();
+}
+
+function updateCart(){
+    let c = document.getElementById("cartItems");
+    c.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach(item=>{
+        c.innerHTML += `<div>${item.name} - ${item.price}</div>`;
+        total += item.price;
+    });
+
+    document.getElementById("total").innerText = "Total: " + total;
+}
+
+function addProduct(){
+    let n = document.getElementById("name").value;
+    let p = document.getElementById("price").value;
+
+    products.push({
+        name:n,
+        price:Number(p),
+        img:"https://via.placeholder.com/150"
+    });
+
+    render();
+}
+
+document.addEventListener("keydown", function(e){
+    if(e.ctrlKey && e.key === "m"){
+        let panel = document.getElementById("adminPanel");
+        panel.style.display = panel.style.display === "block" ? "none" : "block";
+    }
+});
+
+render();
+</script>
+
+</body>
+</html>
